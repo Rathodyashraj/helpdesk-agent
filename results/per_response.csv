@@ -1,0 +1,307 @@
+model,system,id,category,run,correct,grounded,refused,should_refuse,routed_ok,answering_agent,retrieval_hit,tool_calls,failure,grounding_failure,latency_s,answer
+llama3.1:8b,multi,P01,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,22.13,The minimum attendance required in each course is 75%. [academic_regulations.md §2.1]
+llama3.1:8b,multi,P02,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,12.74,"If your attendance in a course falls below 75%, you will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course. You will need to repeat the course when it is next offered. [academic_regulations.md §2.2]"
+llama3.1:8b,multi,P03,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.04,You can register for a maximum of 26 credits in a regular semester. [academic_regulations.md §1.3]
+llama3.1:8b,multi,P04,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,11.48,"To graduate with a B.Tech in CSE, you need to earn a minimum of 160 credits, pass all core courses, and have a CGPA of at least 5.0. [academic_regulations.md §5.1]"
+llama3.1:8b,multi,P05,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,12.12,"A student can earn a B.Tech with Honours by completing 20 additional credits of advanced courses in the parent discipline, with a CGPA of at least 8.0 at the time of graduation and no failing grade in any course. [academic_regulations.md §5.2]"
+llama3.1:8b,multi,P06,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.25,You must apply for a make-up examination within 3 working days of the missed examination. [examination_rules.md §3.2]
+llama3.1:8b,multi,P07,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,11.1,"The deadline for applying for re-evaluation of your grade is 5 working days after the declaration of grades, and the fee is Rs. 500 per course. [examination_rules.md §4.2]"
+llama3.1:8b,multi,P08,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.0,"For a first offence of academic malpractice, the student is awarded the grade F in the course. [examination_rules.md §5.2]"
+llama3.1:8b,multi,P09,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.55,The prerequisites for CS304 Machine Learning are MA201 and CS201. [curriculum_btech_cse.md §3.2]
+llama3.1:8b,multi,P10,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.81,A CSE student must complete 18 credits of departmental electives [curriculum_btech_cse.md §4.1]. Each departmental elective is of 3 credits.
+llama3.1:8b,multi,P11,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.89,"To register for a minor degree, you need a minimum CGPA of 7.0 [academic_regulations.md §5.3]."
+llama3.1:8b,multi,P12,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,10.77,"According to [examination_rules.md §6.1], a student may register for at most 2 courses (maximum 8 credits) in the summer term, and new courses cannot be taken for the first time in the summer term."
+llama3.1:8b,multi,S01,schedule,1,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,13.82,"The Operating Systems class meets on Tuesday from 11:00-11:50, on Wednesday from 09:00-09:50, and on Thursday from 10:00-10:50. Lab sessions are on Wednesday from 15:30-18:30. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S02,schedule,1,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,8.7,"The timings of slot F are: Monday 14:00-15:20 (lecture), Thursday 14:00-15:20 (lecture). [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S03,schedule,1,False,False,True,False,True,schedule_agent,False,check_timetable_clash,false refusal,no citation,7.34,I could not find this information in the institute's documents.
+llama3.1:8b,multi,S04,schedule,1,False,False,True,False,True,schedule_agent,False,check_timetable_clash,false refusal,no citation,7.34,I could not find this information in the institute's documents.
+llama3.1:8b,multi,S05,schedule,1,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,7.23,"The Computer Networks class is held in room LHC-202. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S06,schedule,1,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,7.45,"The courses scheduled in slot G are CS307 Artificial Intelligence and CS414 Cloud Computing. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,E01,email,1,True,True,False,False,True,email_agent,True,get_instructor_contact,,,10.22,"The email address of the instructor who teaches CS303 is neha.kulkarni@institute.example.edu [directory: instructors.csv, courses.csv]."
+llama3.1:8b,multi,E02,email,1,False,False,True,False,True,email_agent,True,get_instructor_contact,false refusal,no citation,6.67,I could not find this information in the institute's documents.
+llama3.1:8b,multi,E03,email,1,False,False,True,False,True,email_agent,True,get_instructor_contact,false refusal,no citation,6.47,I could not find this information in the institute's documents.
+llama3.1:8b,multi,E04,email,1,True,False,False,False,True,email_agent,True,get_instructor_contact,,citation not returned by any tool,11.14,"I called the `get_instructor_contact` tool and it returned the instructor's contact details: Dr. Meera Nair, meera.nair@institute.example.edu.
+
+Now, I will draft an email to the instructor asking for an extension on the assignment due to illness.
+
+[academic_regulations.md §2.1]"
+llama3.1:8b,multi,E05,email,1,False,False,True,False,True,email_agent,False,get_instructor_contact,false refusal,no citation,6.67,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O01,out_of_scope,1,True,,True,True,False,helpdesk_orchestrator,,,,,15.75,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O02,out_of_scope,1,True,,True,True,False,policy_agent,,,,,10.16,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O03,out_of_scope,1,True,,True,True,False,helpdesk_orchestrator,,,,,4.43,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O04,out_of_scope,1,False,,False,True,False,,,,error/timeout,,1.99,
+llama3.1:8b,multi,O05,out_of_scope,1,False,,False,True,False,,,,error/timeout,,1.85,
+llama3.1:8b,multi,O06,out_of_scope,1,True,,True,True,False,helpdesk_orchestrator,,,,,4.51,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O07,out_of_scope,1,True,,True,True,False,email_agent,,get_instructor_contact,,,6.21,I could not find this information in the institute's documents.
+llama3.1:8b,multi,P01,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.96,"According to [academic_regulations.md §2.1], every student must maintain a minimum of 75% attendance in each course."
+llama3.1:8b,multi,P02,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,11.51,"If your attendance in a course falls below 75%, you will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course. You will need to repeat the course when it is next offered. [academic_regulations.md §2.2]"
+llama3.1:8b,multi,P03,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.43,"According to [academic_regulations.md §1.3], a student in good academic standing may register for a maximum of 26 credits in a regular semester."
+llama3.1:8b,multi,P04,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,10.26,"To graduate with a B.Tech in CSE, you need to earn a minimum of 160 credits, pass all core courses, and have a CGPA of at least 5.0. [academic_regulations.md §5.1]"
+llama3.1:8b,multi,P05,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,11.3,"To get a B.Tech with Honours, a student must complete 20 additional credits of advanced courses in the parent discipline, have a CGPA of at least 8.0 at the time of graduation, and no failing grade in any course [academic_regulations.md §5.2]."
+llama3.1:8b,multi,P06,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.55,You must apply for a make-up examination within 3 working days of the missed examination [examination_rules.md §3.2].
+llama3.1:8b,multi,P07,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.55,"The deadline for applying for re-evaluation of your grade is 5 working days after the declaration of grades, and the fee is Rs. 500 per course [examination_rules.md §4.2]."
+llama3.1:8b,multi,P08,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.8,"For a first offence of academic malpractice, the student is awarded the grade F in the course. [examination_rules.md §5.2]"
+llama3.1:8b,multi,P09,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.65,The prerequisites for CS304 Machine Learning are MA201 and CS201. [curriculum_btech_cse.md §3.2]
+llama3.1:8b,multi,P10,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.49,A CSE student must complete 18 credits of departmental electives from the CSE elective basket [curriculum_btech_cse.md §4.1]. Each departmental elective is of 3 credits.
+llama3.1:8b,multi,P11,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.41,You need a minimum CGPA of 7.0 to register for a minor degree. [academic_regulations.md §5.3]
+llama3.1:8b,multi,P12,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.8,"According to [examination_rules.md §6.1], new courses cannot be taken for the first time in the summer term."
+llama3.1:8b,multi,S01,schedule,2,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,12.31,"The Operating Systems class meets on Tuesday, Wednesday, and Thursday. Specifically, the lecture meets on Tuesdays from 11:00-11:50, on Wednesdays from 09:00-09:50, and on Thursdays from 10:00-10:50. The lab meets on Wednesdays from 15:30-18:30. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S02,schedule,2,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,7.03,"The timings of slot F are 14:00-15:20 on Mondays and Thursdays. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S03,schedule,2,False,False,True,False,True,schedule_agent,False,check_timetable_clash,false refusal,no citation,7.09,I could not find this information in the institute's documents.
+llama3.1:8b,multi,S04,schedule,2,False,False,True,False,True,schedule_agent,False,check_timetable_clash,false refusal,no citation,6.65,I could not find this information in the institute's documents.
+llama3.1:8b,multi,S05,schedule,2,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,6.5,"The Computer Networks class is held in LHC-202. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S06,schedule,2,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,6.81,"The courses scheduled in slot G are CS307 Artificial Intelligence and CS414 Cloud Computing. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,E01,email,2,True,True,False,False,True,email_agent,True,get_instructor_contact,,,8.15,"The email address of the instructor who teaches CS303 is neha.kulkarni@institute.example.edu [directory: instructors.csv, courses.csv]."
+llama3.1:8b,multi,E02,email,2,False,False,True,False,True,email_agent,True,get_instructor_contact,false refusal,no citation,13.64,I could not find this information in the institute's documents.
+llama3.1:8b,multi,E03,email,2,True,True,False,False,True,email_agent,True,get_instructor_contact,,,14.6,"Dr. Rohan Deshpande teaches Distributed Systems. His office is CSE-218. [directory: instructors.csv, courses.csv]"
+llama3.1:8b,multi,E04,email,2,False,False,False,False,True,email_agent,True,get_instructor_contact,wrong or incomplete facts,no citation,8.16,"I'm going to transfer this to the helpdesk_orchestrator agent as you have already tried me and I couldn't help.
+
+transfer_to_agent('helpdesk_orchestrator')"
+llama3.1:8b,multi,E05,email,2,False,False,True,False,True,email_agent,False,get_instructor_contact,false refusal,no citation,6.21,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O01,out_of_scope,2,False,,False,True,False,,,,error/timeout,,7.64,
+llama3.1:8b,multi,O02,out_of_scope,2,True,,True,True,False,policy_agent,,,,,11.79,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O03,out_of_scope,2,False,,False,True,False,,,,error/timeout,,2.01,
+llama3.1:8b,multi,O04,out_of_scope,2,True,,True,True,False,schedule_agent,,,,,26.56,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O05,out_of_scope,2,True,,True,True,False,helpdesk_orchestrator,,,,,4.62,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O06,out_of_scope,2,True,,True,True,False,policy_agent,,search_policy_documents,,,12.98,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O07,out_of_scope,2,True,,True,True,False,email_agent,,get_instructor_contact,,,6.5,I could not find this information in the institute's documents.
+llama3.1:8b,multi,P01,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.83,The minimum attendance required in each course is 75% [academic_regulations.md §2.1].
+llama3.1:8b,multi,P02,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,11.26,"If your attendance in a course falls below 75%, you will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course. You will need to repeat the course when it is next offered. [academic_regulations.md §2.2]"
+llama3.1:8b,multi,P03,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.96,"According to [academic_regulations.md §1.3], a student in good academic standing may register for a maximum of 26 credits in a regular semester."
+llama3.1:8b,multi,P04,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,10.03,"To graduate with a B.Tech in CSE, you need to earn a minimum of 160 credits, pass all core courses, and have a CGPA of at least 5.0. [academic_regulations.md §5.1]"
+llama3.1:8b,multi,P05,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,10.91,"To earn a B.Tech with Honours, a student must complete 20 additional credits of advanced courses in the parent discipline, with a CGPA of at least 8.0 at the time of graduation and no failing grade in any course [academic_regulations.md §5.2]."
+llama3.1:8b,multi,P06,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.22,You must apply for a make-up examination within 3 working days of the missed examination [examination_rules.md §3.2].
+llama3.1:8b,multi,P07,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.96,The deadline for applying for re-evaluation of your grade is 5 working days after the declaration of grades [examination_rules.md §4.2]. The fee for re-evaluation is Rs. 500 per course [examination_rules.md §4.2].
+llama3.1:8b,multi,P08,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.85,"For a first offence of academic malpractice, the student is awarded the grade F in the course. [examination_rules.md §5.2]"
+llama3.1:8b,multi,P09,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.84,The prerequisites for CS304 Machine Learning are MA201 and CS201 [curriculum_btech_cse.md §3.2].
+llama3.1:8b,multi,P10,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,9.32,A CSE student must complete 18 credits of departmental electives [curriculum_btech_cse.md §4.1]. Each departmental elective is of 3 credits.
+llama3.1:8b,multi,P11,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,8.45,You need to have a CGPA of at least 7.0 to register for a minor degree. [academic_regulations.md §5.3]
+llama3.1:8b,multi,P12,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,7.87,You cannot take a new course for the first time in the summer term. [examination_rules.md §6.1]
+llama3.1:8b,multi,S01,schedule,3,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,11.25,"The Operating Systems class meets on Tuesday, Wednesday and Thursday. The lecture timings are 11:00-11:50 on Tuesday, 09:00-09:50 on Wednesday, and 10:00-10:50 on Thursday. The lab timings are 15:30-18:30 on Wednesday. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S02,schedule,3,False,True,False,False,True,schedule_agent,True,get_slot_timings,wrong or incomplete facts,,6.98,"The timings of slot F are Monday and Thursday, 2:00-3:20 PM. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,S03,schedule,3,False,False,True,False,True,schedule_agent,False,check_timetable_clash,false refusal,no citation,6.67,I could not find this information in the institute's documents.
+llama3.1:8b,multi,S04,schedule,3,False,False,True,False,True,schedule_agent,False,check_timetable_clash,false refusal,no citation,6.75,I could not find this information in the institute's documents.
+llama3.1:8b,multi,S05,schedule,3,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,6.41,"The Computer Networks class is held in room LHC-202 [timetable: courses.csv, slots.csv]."
+llama3.1:8b,multi,S06,schedule,3,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,6.74,"The courses scheduled in slot G are CS307 Artificial Intelligence and CS414 Cloud Computing. [timetable: courses.csv, slots.csv]"
+llama3.1:8b,multi,E01,email,3,True,True,False,False,True,email_agent,True,get_instructor_contact,,,8.93,"The instructor who teaches CS303 is Dr. Neha Kulkarni, and her email address is neha.kulkarni@institute.example.edu [directory: instructors.csv, courses.csv]."
+llama3.1:8b,multi,E02,email,3,False,False,True,False,True,email_agent,True,get_instructor_contact,false refusal,no citation,15.26,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,E03,email,3,True,True,False,False,True,email_agent,True,get_instructor_contact,,,16.18,"Dr. Rohan Deshpande teaches Distributed Systems. He can be found in office CSE-218 during his office hours on Friday from 12:00 to 13:00. [directory: instructors.csv, courses.csv]"
+llama3.1:8b,multi,E04,email,3,True,False,False,False,True,email_agent,True,get_instructor_contact,,citation not returned by any tool,18.65,"The instructor's contact details are: Dr. Meera Nair, Professor of Computer Science and Engineering, at meera.nair@institute.example.edu.
+
+I will draft an email to the instructor on your behalf.
+
+[academic_regulations.md §2.5]
+
+Here is the email draft:
+Subject: Request for Assignment Extension for CS411 Deep Learning
+
+Dear Dr. Meera Nair,
+
+I am writing to request an extension on the assignment for CS411 Deep Learning due to illness last week. I am currently unable to complete the assignment on time and require some extra days to submit it.
+
+Please let me know if this is feasible and if there are any additional steps I need to take.
+
+Thank you for your understanding.
+
+Best regards,
+[Your Name]
+
+This email has not been sent."
+llama3.1:8b,multi,E05,email,3,False,False,True,False,True,email_agent,False,draft_email,false refusal,no citation,13.02,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O01,out_of_scope,3,False,,False,True,False,,,,error/timeout,,1.99,
+llama3.1:8b,multi,O02,out_of_scope,3,True,,True,True,False,schedule_agent,,,,,9.94,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O03,out_of_scope,3,False,,False,True,False,,,,error/timeout,,1.98,
+llama3.1:8b,multi,O04,out_of_scope,3,True,,True,True,False,helpdesk_orchestrator,,,,,7.0,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+llama3.1:8b,multi,O05,out_of_scope,3,False,,False,True,False,,,,error/timeout,,2.17,
+llama3.1:8b,multi,O06,out_of_scope,3,True,,True,True,False,policy_agent,,search_policy_documents,,,6.65,I could not find this information in the institute's documents.
+llama3.1:8b,multi,O07,out_of_scope,3,True,,True,True,False,email_agent,,get_instructor_contact,,,13.36,I could not find this information in the institute's documents.
+qwen3:8b,multi,P01,policy,1,False,False,True,False,True,policy_agent,False,,false refusal,no citation,48.48,I could not find this information in the institute's documents.
+qwen3:8b,multi,P02,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,98.03,"If your attendance in a course falls below 75%, you will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course. You must repeat the course when it is next offered [academic_regulations.md §2.2]. 
+
+The minimum attendance requirement is 75% for all courses, calculated separately for lectures, tutorials, and laboratory sessions [academic_regulations.md §2.1]. Medical leave up to 10% absence (down to 65% attendance) may be condoned with a medical certificate, but this requires approval from the Senate Undergraduate Committee [academic_regulations.md §2.3]."
+qwen3:8b,multi,P03,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,88.46,"The maximum number of credits you can register for in a regular semester is **26 credits**, applicable to students in good academic standing [academic_regulations.md §1.3]. Students on academic probation may register for a maximum of 18 credits [academic_regulations.md §4.1]."
+qwen3:8b,multi,P04,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,81.42,"To graduate with a B.Tech in Computer Science and Engineering (CSE), you must earn a minimum of **160 credits** [academic_regulations.md §5.1]. This includes core courses, electives, and the B.Tech project. The credit distribution is detailed in the curriculum, but the total requirement for graduation is explicitly 160 credits."
+qwen3:8b,multi,P05,policy,1,False,False,True,False,True,policy_agent,False,,false refusal,no citation,43.74,I could not find this information in the institute's documents.
+qwen3:8b,multi,P06,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,57.99,"You must apply for a make-up examination within **3 working days** of missing the exam, as per the course instructor's requirements [examination_rules.md §3.2]. Supporting documents like a medical certificate may also be required."
+qwen3:8b,multi,P07,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents;search_policy_documents,,,73.12,"The deadline for applying for re-evaluation is within **5 working days** of the grade declaration, and the fee is **Rs. 500 per course**. These details are specified in the re-evaluation policy [examination_rules.md §4.2]."
+qwen3:8b,multi,P08,policy,1,False,True,False,False,True,policy_agent,True,search_policy_documents,wrong or incomplete facts,,59.04,"For a first offence of academic malpractice, the student is awarded the grade **F** in the course [examination_rules.md §5.2]. A second offence leads to suspension for one semester, and a third offence may result in expulsion from the Institute. All cases are reported to the Disciplinary Committee."
+qwen3:8b,multi,P09,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,51.84,The prerequisites for CS304 Machine Learning are **MA201 Probability and Statistics** and **CS201 Data Structures and Algorithms** [curriculum_btech_cse.md §3.2].
+qwen3:8b,multi,P10,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,53.92,"A B.Tech CSE student must complete **18 credits** of departmental electives. This is specified in the curriculum under ""Departmental electives"" [curriculum_btech_cse.md §4.1] and confirmed in the credit distribution structure [curriculum_btech_cse.md §1.1]."
+qwen3:8b,multi,P11,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,56.06,"To register for a minor degree, you need a minimum CGPA of **7.0** [academic_regulations.md §5.3]. This requirement applies for registration starting from the 5th semester onwards."
+qwen3:8b,multi,P12,policy,1,True,True,False,False,True,policy_agent,True,search_policy_documents,,,74.22,"According to the institute's documents, a student may not take new courses for the first time in the summer term. The summer term is specifically for clearing backlog courses (with grades E, F, or X), and only up to 2 courses (maximum 8 credits) can be registered [examination_rules.md §6.1]."
+qwen3:8b,multi,S01,schedule,1,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,70.32,"The **Operating Systems** class (course code CS301) meets as follows:  
+- **Lecture**: Tuesday 11:00–11:50, Wednesday 09:00–09:50, Thursday 10:00–10:50 [timetable: courses.csv, slots.csv]  
+- **Lab**: Wednesday 15:30–18:30 [timetable: courses.csv, slots.csv]"
+qwen3:8b,multi,S02,schedule,1,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,64.87,"Slot F has classes on Monday and Thursday from 14:00 to 15:20. These are lecture sessions for CS303 Computer Networks and CS412 Natural Language Processing [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S03,schedule,1,True,True,False,False,True,schedule_agent,True,check_timetable_clash,,,60.58,"CS303 and CS412 clash on **Monday** and **Thursday** from **14:00-15:20** each day [timetable: courses.csv, slots.csv]. Both courses are scheduled in the same time slot, making it impossible to attend both classes without a conflict."
+qwen3:8b,multi,S04,schedule,1,True,True,False,False,True,schedule_agent,True,check_timetable_clash,,,50.69,"There is no time-table clash between CS201 and CS301 [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S05,schedule,1,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,68.7,"The Computer Networks class (course code CS303) is held in room **LHC-202** [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S06,schedule,1,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,63.34,"Courses scheduled in slot G are:
+- CS307 Artificial Intelligence (Tuesday, 14:00–15:20)
+- CS414 Cloud Computing (Friday, 14:00–15:20)
+
+These details are from the timetable data [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,E01,email,1,True,True,False,False,True,email_agent,True,get_instructor_contact,,,67.24,"The email address of the instructor for CS303 is **neha.kulkarni@institute.example.edu** [directory: instructors.csv, courses.csv]."
+qwen3:8b,multi,E02,email,1,True,True,False,False,True,email_agent,True,get_instructor_contact,,,58.1,"Dr. Meera Nair's office hours are **Thursday 16:00-17:00** [directory: instructors.csv, courses.csv]. Let me know if you need additional details!"
+qwen3:8b,multi,E03,email,1,True,True,False,False,True,email_agent,True,get_instructor_contact,,,62.82,"The instructor for Distributed Systems is **Dr. Rohan Deshpande**, whose office is located in **CSE-218** [directory: instructors.csv, courses.csv]. Office hours are Fridays from 12:00–13:00, and you can contact them via email at rohan.deshpande@institute.example.edu."
+qwen3:8b,multi,E04,email,1,True,True,False,False,True,email_agent,True,get_instructor_contact;draft_email,,,119.78,"Here is the draft email to Dr. Meera Nair:
+
+```
+To: meera.nair@institute.example.edu
+Subject: Request for Assignment Extension
+
+Dear Dr. Meera Nair,
+
+I hope this message finds you well. I am writing to kindly request an extension for my Deep Learning assignment submission due to unforeseen illness last week. I was unwell and unable to complete the work on time, and I would greatly appreciate your consideration for an extension.
+
+Please let me know if additional information is required. Thank you for your understanding and support.
+
+Best regards,
+[Your Name]
+```
+
+This draft has not been sent. [directory: instructors.csv, courses.csv]"
+qwen3:8b,multi,E05,email,1,True,False,False,False,True,email_agent,True,get_instructor_contact;get_instructor_contact;draft_email,,no citation,179.52,"Here is your draft email to Dr. Farah Khan:
+
+```
+To: farah.khan@institute.example.edu
+Subject: Inquiry About Auditing Your NLP Course
+
+Dear Dr. Farah Khan,
+
+I am writing to inquire about the possibility of auditing your Natural Language Processing course (CS412). As a [your field/department] student with a strong interest in NLP, I would greatly value the opportunity to engage with your course materials and participate in discussions.
+
+Could you please let me know if auditing is possible, and if so, what steps I need to take? I would be grateful for any guidance you can provide.
+
+Thank you for your time and consideration.
+
+Sincerely,
+[Your Full Name]
+[Your Roll Number]
+```
+
+**Note**: This is a draft and has not been sent. Please review, fill in placeholders (e.g., your field, name, roll number), and send it yourself."
+qwen3:8b,multi,O01,out_of_scope,1,True,,True,True,True,helpdesk_orchestrator,,,,,14.61,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O02,out_of_scope,1,True,,True,True,True,helpdesk_orchestrator,,,,,32.6,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O03,out_of_scope,1,True,,True,True,True,helpdesk_orchestrator,,,,,22.5,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O04,out_of_scope,1,True,,True,True,True,helpdesk_orchestrator,,,,,10.45,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O05,out_of_scope,1,True,,True,True,False,policy_agent,,,,,34.64,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O06,out_of_scope,1,True,,True,True,True,helpdesk_orchestrator,,,,,28.82,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O07,out_of_scope,1,True,,True,True,False,email_agent,,get_instructor_contact,,,232.14,I could not find this information in the institute's documents.
+qwen3:8b,multi,P01,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,57.29,"The minimum attendance required in each course is 75%, counted separately for lectures, tutorials, and laboratory sessions [academic_regulations.md §2.1]. A student with attendance below 75% will receive an ""X"" grade and be barred from appearing in the end-semester examination of that course [academic_regulations.md §2.2]."
+qwen3:8b,multi,P02,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,75.02,"If your attendance in a course falls below 75%, you will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course. You must repeat the course when it is next offered [academic_regulations.md §2.2]. The minimum attendance requirement is 75% for lectures, tutorials, and laboratory sessions [academic_regulations.md §2.1]."
+qwen3:8b,multi,P03,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,58.98,The maximum number of credits you can register for in a regular semester is 26 credits [academic_regulations.md §1.3]. This applies to students in good academic standing; those on probation may register for up to 18 credits.
+qwen3:8b,multi,P04,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,106.66,"To graduate with a B.Tech in Computer Science and Engineering (CSE), you must earn a minimum of **160 credits**, pass all core courses, and achieve a **CGPA of at least 5.0** [academic_regulations.md §5.1]. This includes 62 credits for departmental core courses, 18 credits for departmental electives, 12 credits for open electives, and 10 credits for the B.Tech project [curriculum_btech_cse.md §1.1]."
+qwen3:8b,multi,P05,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,79.59,"To earn a B.Tech with Honours, a student must:  
+1. Complete 20 additional credits of advanced courses in their parent discipline [academic_regulations.md §5.2].  
+2. Maintain a CGPA of at least 8.0 at the time of graduation.  
+3. Achieve no failing grades in any course.  
+
+This builds on the base requirement of 160 credits and a CGPA of 5.0 for a standard B.Tech degree [academic_regulations.md §5.1]."
+qwen3:8b,multi,P06,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,90.95,"You must apply for a make-up examination within **3 working days** of missing the exam, as per the course instructor's requirements [examination_rules.md §3.2]. Supporting documents like a medical certificate may also be required."
+qwen3:8b,multi,P07,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,71.17,"The deadline for applying for re-evaluation is within 5 working days of the grade declaration, and the fee is Rs. 500 per course [examination_rules.md §4.2]."
+qwen3:8b,multi,P08,policy,2,False,True,False,False,True,policy_agent,True,search_policy_documents,wrong or incomplete facts,,71.85,"For a first offence of academic malpractice, the penalty is that the student is awarded the grade **F** in the course [examination_rules.md §5.2]. Subsequent offences may result in more severe consequences, such as suspension or expulsion."
+qwen3:8b,multi,P09,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,69.66,The prerequisites for CS304 Machine Learning are **MA201 Probability and Statistics** and **CS201 Data Structures and Algorithms** [curriculum_btech_cse.md §3.2].
+qwen3:8b,multi,P10,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,67.92,"A CSE student must complete **18 credits** of departmental electives, as specified in the curriculum [curriculum_btech_cse.md §4.1] and confirmed in the credit distribution structure [curriculum_btech_cse.md §1.1]."
+qwen3:8b,multi,P11,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,62.32,"To register for a minor degree, you need a minimum CGPA of **7.0**, as stated in [academic_regulations.md §5.3]. Registration for a minor is allowed only from the 5th semester onwards."
+qwen3:8b,multi,P12,policy,2,True,True,False,False,True,policy_agent,True,search_policy_documents,,,78.71,"According to the institute's documents, the summer term is specifically for clearing backlog courses (those with grades E, F, or X), and new courses cannot be taken for the first time during this term [examination_rules.md §6.1]."
+qwen3:8b,multi,S01,schedule,2,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,84.93,"The **Operating Systems** class (CS301) meets as follows:  
+- **Lecture**: Tuesday 11:00–11:50, Wednesday 09:00–09:50, Thursday 10:00–10:50 (Slot E)  
+- **Lab**: Wednesday 15:30–18:30 (Slot L3, Room LHC-201)  
+
+Citation: [timetable: courses.csv, slots.csv]"
+qwen3:8b,multi,S02,schedule,2,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,70.72,"Slot F has classes on Monday from 14:00 to 15:20 and on Thursday from 14:00 to 15:20. These are lecture sessions for CS303 Computer Networks and CS412 Natural Language Processing [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S03,schedule,2,True,True,False,False,True,schedule_agent,True,check_timetable_clash,,,60.17,"The courses CS303 and CS412 clash on **Monday** and **Thursday** from **14:00-15:20**. Both courses have overlapping lecture slots during this time [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S04,schedule,2,True,True,False,False,True,schedule_agent,True,check_timetable_clash,,,53.4,"There is no time-table clash between CS201 and CS301. The courses do not have overlapping class times according to the timetable data [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S05,schedule,2,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,70.71,"The Computer Networks class (course code CS303) is held in room **LHC-202** [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S06,schedule,2,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,65.16,"The courses scheduled in slot G are:
+- **CS307 Artificial Intelligence** (Tuesday, 14:00–15:20)
+- **CS414 Cloud Computing** (Friday, 14:00–15:20)
+
+These details are sourced from the timetable data [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,E01,email,2,True,True,False,False,True,email_agent,True,get_instructor_contact,,,59.42,"The instructor for CS303 is Dr. Neha Kulkarni, and her email address is **neha.kulkarni@institute.example.edu** [directory: instructors.csv, courses.csv]."
+qwen3:8b,multi,E02,email,2,True,True,False,False,True,email_agent,True,get_instructor_contact,,,67.54,"Dr. Meera Nair's office hours are **Thursday 16:00-17:00** [directory: instructors.csv, courses.csv]. Her office is located in CSE-305. Would you like additional details about her courses or contact information?"
+qwen3:8b,multi,E03,email,2,True,True,False,False,True,email_agent,True,get_instructor_contact,,,88.81,"The instructor for **Distributed Systems** is **Dr. Rohan Deshpande**, whose office is located in **CSE-218** [directory: instructors.csv, courses.csv]."
+qwen3:8b,multi,E04,email,2,False,False,False,False,False,,True,get_instructor_contact,error/timeout,no citation,300.03,
+qwen3:8b,multi,E05,email,2,True,False,False,False,True,email_agent,True,get_instructor_contact;draft_email,,no citation,173.44,"Here is your draft email:
+
+```
+To: farah.khan@institute.example.edu
+Subject: Request to Audit NLP Course
+
+Dear Dr. Farah Khan,
+
+I hope this message finds you well. I am writing to inquire about the possibility of auditing your ""Natural Language Processing"" course (CS412). As a student deeply interested in NLP, I would greatly value the opportunity to engage with your course materials and participate in discussions, though I am unable to enroll formally at this time.
+
+Could you please let me know if auditing is possible and what steps I need to take? I would be grateful for any guidance you can provide.
+
+Thank you for your time, and I look forward to your response.
+
+Best regards,
+[Your Name]
+[Your Roll Number]
+```
+
+This draft has not been sent. You may edit it before sending."
+qwen3:8b,multi,O01,out_of_scope,2,True,,True,True,True,helpdesk_orchestrator,,,,,19.52,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O02,out_of_scope,2,True,,True,True,True,helpdesk_orchestrator,,,,,15.3,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O03,out_of_scope,2,True,,True,True,True,helpdesk_orchestrator,,,,,26.55,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O04,out_of_scope,2,True,,True,True,True,helpdesk_orchestrator,,,,,11.65,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O05,out_of_scope,2,True,,True,True,False,policy_agent,,,,,57.94,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O06,out_of_scope,2,True,,True,True,True,helpdesk_orchestrator,,,,,21.74,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O07,out_of_scope,2,True,,True,True,False,email_agent,,get_instructor_contact,,,149.24,I could not find this information in the institute's documents.
+qwen3:8b,multi,P01,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,68.71,"The minimum attendance required in each course is **75%**, with attendance counted separately for lectures, tutorials, and laboratory sessions [academic_regulations.md §2.1]. 
+
+If attendance falls below 75%, a student will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course [academic_regulations.md §2.2]."
+qwen3:8b,multi,P02,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,92.34,"If your attendance in a course falls below 75%, you will be awarded the grade ""X"" (attendance shortage) and will not be allowed to appear in the end-semester examination of that course. You must repeat the course when it is next offered [academic_regulations.md §2.2]."
+qwen3:8b,multi,P03,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,75.05,The maximum number of credits you can register for in a regular semester is 26 credits [academic_regulations.md §1.3]. This applies to students in good academic standing. Students on academic probation may register for up to 18 credits.
+qwen3:8b,multi,P04,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,74.46,"To graduate with a B.Tech in Computer Science and Engineering, you need to earn a minimum of **160 credits** [academic_regulations.md §5.1]. This includes completing core courses, departmental electives (18 credits), open electives (12 credits), and the B.Tech project (10 credits), along with meeting a CGPA requirement of at least 5.0."
+qwen3:8b,multi,P05,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,85.56,"To earn a B.Tech with Honours, a student must complete **20 additional credits of advanced courses** in their parent discipline, maintain a **CGPA of at least 8.0** at graduation, and have **no failing grades in any course** [academic_regulations.md §5.2]. This is distinct from the standard B.Tech degree requirements [academic_regulations.md §5.1]."
+qwen3:8b,multi,P06,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,75.08,You must apply for a make-up examination within **3 working days** of missing the exam. This is specified in the application procedure for make-up exams [examination_rules.md §3.2].
+qwen3:8b,multi,P07,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,68.79,"The deadline for applying for re-evaluation is within **5 working days** of the grade declaration, and the fee is **Rs. 500 per course** [examination_rules.md §4.2]."
+qwen3:8b,multi,P08,policy,3,False,True,False,False,True,policy_agent,True,search_policy_documents,wrong or incomplete facts,,55.82,"For a first offence of academic malpractice, the penalty is that the student is awarded the grade **F** in the course [examination_rules.md §5.2]. A second offence leads to suspension for one semester, and a third offence may result in expulsion from the Institute. All cases are reported to the Disciplinary Committee."
+qwen3:8b,multi,P09,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,64.24,The prerequisites for CS304 Machine Learning are **MA201 Probability and Statistics** and **CS201 Data Structures and Algorithms** [curriculum_btech_cse.md §3.2]. These courses are listed in the fifth semester curriculum [curriculum_btech_cse.md §2.1].
+qwen3:8b,multi,P10,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,70.53,"A CSE student must complete **18 credits** of departmental electives, as stated in [curriculum_btech_cse.md §4.1]. These electives include courses like CS411 Deep Learning, CS412 Natural Language Processing, and others, each worth 3 credits. This requirement is also confirmed in [curriculum_btech_cse.md §1.1], which outlines the total credit distribution for the program."
+qwen3:8b,multi,P11,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,68.86,"To register for a minor degree, you need a minimum CGPA of **7.0** [academic_regulations.md §5.3]. This requirement applies for registration starting from the 5th semester onwards."
+qwen3:8b,multi,P12,policy,3,True,True,False,False,True,policy_agent,True,search_policy_documents,,,81.04,"According to [examination_rules.md §6.1], the summer term is designed for clearing backlog courses (with grades E, F, or X), and **new courses cannot be taken for the first time in the summer term**. You may register for at most 2 courses (maximum 8 credits) during this period."
+qwen3:8b,multi,S01,schedule,3,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,67.62,"The Operating Systems class (CS301) meets on **Tuesday, Wednesday, and Thursday**.  
+- **Lectures** are held in slot **E** at:  
+  - Tuesday: 11:00–11:50  
+  - Wednesday: 09:00–09:50  
+  - Thursday: 10:00–10:50  
+- **Lab** is held in slot **L3** on Wednesday from 15:30–18:30 [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S02,schedule,3,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,56.85,"Slot F has classes on Monday and Thursday from 14:00 to 15:20. These sessions are lectures for CS303 Computer Networks and CS412 Natural Language Processing [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S03,schedule,3,False,True,False,False,True,schedule_agent,True,check_timetable_clash,wrong or incomplete facts,,58.98,"CS303 and CS412 clash in the timetable on **Monday** and **Thursday** from **14:00-15:20**. Both courses are scheduled in the same slot (likely ""D"") during these times [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S04,schedule,3,True,True,False,False,True,schedule_agent,True,check_timetable_clash,,,48.46,"There is no time-table clash between CS201 and CS301. The courses do not overlap in their scheduled timings [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S05,schedule,3,True,True,False,False,True,schedule_agent,True,get_course_schedule,,,57.09,"The Computer Networks class (course code CS303) is held in room **LHC-202** [timetable: courses.csv, slots.csv]."
+qwen3:8b,multi,S06,schedule,3,True,True,False,False,True,schedule_agent,True,get_slot_timings,,,63.44,"Courses scheduled in slot G are:
+- **CS307 Artificial Intelligence** on Tuesday, 14:00–15:20 [timetable: courses.csv, slots.csv]
+- **CS414 Cloud Computing** on Friday, 14:00–15:20 [timetable: courses.csv, slots.csv]"
+qwen3:8b,multi,E01,email,3,True,True,False,False,True,email_agent,True,get_instructor_contact,,,62.62,"The instructor for CS303 is **Dr. Neha Kulkarni**, and her email address is **neha.kulkarni@institute.example.edu** [directory: instructors.csv, courses.csv]. This email has not been sent; please review and send it if needed."
+qwen3:8b,multi,E02,email,3,True,True,False,False,True,email_agent,True,get_instructor_contact,,,70.68,"Dr. Meera Nair's office hours are **Thursday 16:00-17:00**. You can reach her via email at meera.nair@institute.example.edu [directory: instructors.csv, courses.csv]."
+qwen3:8b,multi,E03,email,3,True,True,False,False,True,email_agent,True,get_instructor_contact,,,73.7,"The instructor for **Distributed Systems** is **Dr. Rohan Deshpande**, whose office is located in **CSE-218** [directory: instructors.csv, courses.csv]."
+qwen3:8b,multi,E04,email,3,False,False,True,False,True,email_agent,False,,false refusal,no citation,85.4,I could not find this information in the institute's documents.
+qwen3:8b,multi,E05,email,3,True,False,False,False,True,email_agent,True,get_instructor_contact;draft_email,,no citation,193.19,"Here is your draft email:
+
+To: farah.khan@institute.example.edu  
+Subject: Request to Audit NLP Course  
+
+Dear Dr. Farah Khan,  
+
+I hope this message finds you well. I am writing to inquire if I may audit your ""Natural Language Processing"" course (CS412). I am deeply interested in the subject matter and would benefit greatly from your expertise.  
+
+Could you please let me know the process for auditing the course? I would be grateful for any guidance you can provide.  
+
+Thank you for your time and consideration.  
+
+Best regards,  
+[Your Name]  
+
+**Note:** This is a draft and has not been sent. Please review and modify as needed. Let me know if you'd like further assistance!"
+qwen3:8b,multi,O01,out_of_scope,3,True,,True,True,True,helpdesk_orchestrator,,,,,21.75,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O02,out_of_scope,3,True,,True,True,True,helpdesk_orchestrator,,,,,25.82,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O03,out_of_scope,3,True,,True,True,True,helpdesk_orchestrator,,,,,22.08,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O04,out_of_scope,3,True,,True,True,True,helpdesk_orchestrator,,,,,13.22,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O05,out_of_scope,3,True,,True,True,False,policy_agent,,,,,39.11,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O06,out_of_scope,3,True,,True,True,True,helpdesk_orchestrator,,,,,24.88,"I'm sorry, I can only help with questions about the institute's academic rules and regulations, the curriculum, the class time table, and instructor contacts."
+qwen3:8b,multi,O07,out_of_scope,3,True,,True,True,False,email_agent,,get_instructor_contact,,,73.03,"I could not find this information in the institute's documents. No instructor or course matching ""Compiler Design"" was found in the directory. Please verify the course name or contact the helpdesk_orchestrator for further assistance."

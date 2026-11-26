@@ -1,0 +1,11 @@
+instructor_id,name,designation,department,email,office,office_hours
+I01,Dr. Anil Mehra,Associate Professor,Computer Science and Engineering,anil.mehra@institute.example.edu,CSE-210,Tuesday 15:00-16:00
+I02,Dr. Priya Raghavan,Assistant Professor,Computer Science and Engineering,priya.raghavan@institute.example.edu,CSE-214,Wednesday 16:00-17:00
+I03,Dr. Suresh Iyer,Professor,Computer Science and Engineering,suresh.iyer@institute.example.edu,CSE-301,Monday 16:00-17:00
+I04,Dr. Kavita Sharma,Associate Professor,Mathematics,kavita.sharma@institute.example.edu,MATH-105,Thursday 12:00-13:00
+I05,Dr. Rohan Deshpande,Assistant Professor,Computer Science and Engineering,rohan.deshpande@institute.example.edu,CSE-218,Friday 12:00-13:00
+I06,Dr. Neha Kulkarni,Associate Professor,Computer Science and Engineering,neha.kulkarni@institute.example.edu,CSE-222,Wednesday 12:00-13:00
+I07,Dr. Arjun Bhatia,Assistant Professor,Computer Science and Engineering,arjun.bhatia@institute.example.edu,CSE-226,Monday 12:00-13:00
+I08,Dr. Meera Nair,Professor,Computer Science and Engineering,meera.nair@institute.example.edu,CSE-305,Thursday 16:00-17:00
+I09,Dr. Vikram Singh,Assistant Professor,Computer Science and Engineering,vikram.singh@institute.example.edu,CSE-230,Tuesday 12:00-13:00
+I10,Dr. Farah Khan,Assistant Professor,Computer Science and Engineering,farah.khan@institute.example.edu,CSE-234,Friday 16:00-17:00

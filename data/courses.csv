@@ -1,0 +1,14 @@
+course_code,course_name,credits,semester,lecture_slot,lab_slot,room,instructor_id
+CS201,Data Structures and Algorithms,4,3,A,L1,LHC-101,I01
+CS203,Digital Logic Design,4,3,B,L2,LHC-102,I02
+CS205,Discrete Mathematics,3,3,C,,LHC-103,I03
+MA201,Probability and Statistics,3,3,D,,LHC-104,I04
+CS301,Operating Systems,4,5,E,L3,LHC-201,I05
+CS303,Computer Networks,4,5,F,L2,LHC-202,I06
+CS305,Software Engineering,3,5,B,,LHC-203,I07
+CS307,Artificial Intelligence,3,5,G,,LHC-204,I08
+CS411,Deep Learning,3,7,H,,LHC-301,I08
+CS412,Natural Language Processing,3,7,F,,LHC-302,I10
+CS413,Distributed Systems,3,7,D,,LHC-303,I05
+CS414,Cloud Computing,3,7,G,,LHC-304,I06
+CS415,Computer Vision,3,7,C,,LHC-305,I09

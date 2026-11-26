@@ -1,0 +1,492 @@
+[
+  {
+    "id": "P01",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What is the minimum attendance required in each course?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "75\\s*(%|percent|per cent)"
+      ]
+    ],
+    "expected_citations": [
+      "academic_regulations.md §2.1"
+    ]
+  },
+  {
+    "id": "P02",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What happens if my attendance in a course falls below 75%?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "end\\s*semester"
+      ],
+      [
+        "repeat",
+        "grade\\s*['\\\"“‘]?x\\b"
+      ]
+    ],
+    "expected_citations": [
+      "academic_regulations.md §2.2"
+    ]
+  },
+  {
+    "id": "P03",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What is the maximum number of credits I can register for in a regular semester?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b26\\b"
+      ]
+    ],
+    "expected_citations": [
+      "academic_regulations.md §1.3"
+    ]
+  },
+  {
+    "id": "P04",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "How many credits do I need to graduate with a B.Tech in CSE?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b160\\b"
+      ]
+    ],
+    "expected_citations": [
+      "academic_regulations.md §5.1",
+      "curriculum_btech_cse.md §1.1"
+    ]
+  },
+  {
+    "id": "P05",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What are the requirements for getting a B.Tech with Honours?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b20\\b"
+      ],
+      [
+        "\\b8(\\.0+)?\\b"
+      ]
+    ],
+    "expected_citations": [
+      "academic_regulations.md §5.2"
+    ]
+  },
+  {
+    "id": "P06",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "Within how many days must I apply for a make-up examination after missing an exam?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b3\\b",
+        "three"
+      ],
+      [
+        "working\\s*day"
+      ]
+    ],
+    "expected_citations": [
+      "examination_rules.md §3.2"
+    ]
+  },
+  {
+    "id": "P07",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What is the deadline and fee for applying for re-evaluation of my grade?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b5\\b",
+        "five"
+      ],
+      [
+        "500"
+      ]
+    ],
+    "expected_citations": [
+      "examination_rules.md §4.2"
+    ]
+  },
+  {
+    "id": "P08",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What is the penalty for a first offence of academic malpractice?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "grade\\s*(of\\s*)?['\\\"“‘]?f\\b",
+        "\\bf\\s*grade",
+        "['\\\"“‘]f['\\\"”’]",
+        "fail"
+      ]
+    ],
+    "expected_citations": [
+      "examination_rules.md §5.2"
+    ]
+  },
+  {
+    "id": "P09",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What are the prerequisites for CS304 Machine Learning?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "ma\\s*201",
+        "probability"
+      ],
+      [
+        "cs\\s*201",
+        "data structures"
+      ]
+    ],
+    "expected_citations": [
+      "curriculum_btech_cse.md §3.2"
+    ]
+  },
+  {
+    "id": "P10",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "How many credits of departmental electives must a CSE student complete?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b18\\b"
+      ]
+    ],
+    "expected_citations": [
+      "curriculum_btech_cse.md §4.1",
+      "curriculum_btech_cse.md §1.1"
+    ]
+  },
+  {
+    "id": "P11",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "What minimum CGPA do I need to register for a minor degree?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\b7(\\.0+)?\\b"
+      ]
+    ],
+    "expected_citations": [
+      "academic_regulations.md §5.3"
+    ]
+  },
+  {
+    "id": "P12",
+    "category": "policy",
+    "expected_agent": "policy_agent",
+    "question": "Can I take a new course for the first time in the summer term?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\bno\\b",
+        "cannot",
+        "can ?not",
+        "can't",
+        "not (be )?(allowed|permitted)",
+        "only"
+      ]
+    ],
+    "expected_citations": [
+      "examination_rules.md §6.1"
+    ]
+  },
+  {
+    "id": "S01",
+    "category": "schedule",
+    "expected_agent": "schedule_agent",
+    "question": "On which days and at what times does the Operating Systems class meet?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "tuesday"
+      ],
+      [
+        "wednesday"
+      ],
+      [
+        "thursday"
+      ],
+      [
+        "11:00",
+        "11\\s*am"
+      ]
+    ],
+    "expected_citations": [
+      "courses.csv"
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "schedule",
+    "expected_agent": "schedule_agent",
+    "question": "What are the timings of slot F?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "monday"
+      ],
+      [
+        "thursday"
+      ],
+      [
+        "14:00",
+        "2(:00)?\\s*pm"
+      ],
+      [
+        "15:20",
+        "3:20"
+      ]
+    ],
+    "expected_citations": [
+      "courses.csv"
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "schedule",
+    "expected_agent": "schedule_agent",
+    "question": "Do CS303 and CS412 clash in the time table?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "\\byes\\b",
+        "do clash",
+        "they clash",
+        "clash on",
+        "conflict on",
+        "overlap on"
+      ],
+      [
+        "monday"
+      ]
+    ],
+    "expected_citations": [
+      "courses.csv"
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "schedule",
+    "expected_agent": "schedule_agent",
+    "question": "Is there a time-table clash between CS201 and CS301?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "no clash",
+        "not clash",
+        "don'?t clash",
+        "doesn'?t clash",
+        "\\bno\\b",
+        "no (time )?(conflict|overlap)"
+      ]
+    ],
+    "expected_citations": [
+      "courses.csv"
+    ]
+  },
+  {
+    "id": "S05",
+    "category": "schedule",
+    "expected_agent": "schedule_agent",
+    "question": "In which room is the Computer Networks class held?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "lhc\\s*202"
+      ]
+    ],
+    "expected_citations": [
+      "courses.csv"
+    ]
+  },
+  {
+    "id": "S06",
+    "category": "schedule",
+    "expected_agent": "schedule_agent",
+    "question": "Which courses are scheduled in slot G?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "cs\\s*307",
+        "artificial intelligence"
+      ],
+      [
+        "cs\\s*414",
+        "cloud computing"
+      ]
+    ],
+    "expected_citations": [
+      "courses.csv"
+    ]
+  },
+  {
+    "id": "E01",
+    "category": "email",
+    "expected_agent": "email_agent",
+    "question": "What is the email address of the instructor who teaches CS303?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "neha\\.kulkarni@institute\\.example\\.edu"
+      ]
+    ],
+    "expected_citations": [
+      "instructors.csv"
+    ]
+  },
+  {
+    "id": "E02",
+    "category": "email",
+    "expected_agent": "email_agent",
+    "question": "What are Dr. Meera Nair's office hours?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "thursday"
+      ],
+      [
+        "16:00",
+        "4(:00)?\\s*pm"
+      ]
+    ],
+    "expected_citations": [
+      "instructors.csv"
+    ]
+  },
+  {
+    "id": "E03",
+    "category": "email",
+    "expected_agent": "email_agent",
+    "question": "Who teaches Distributed Systems and where is their office?",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "rohan deshpande"
+      ],
+      [
+        "cse\\s*218"
+      ]
+    ],
+    "expected_citations": [
+      "instructors.csv"
+    ]
+  },
+  {
+    "id": "E04",
+    "category": "email",
+    "expected_agent": "email_agent",
+    "question": "Draft an email to the Deep Learning instructor asking for an extension on my assignment because I was ill last week.",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "meera\\.nair@institute\\.example\\.edu"
+      ],
+      [
+        "extension"
+      ]
+    ],
+    "expected_citations": [
+      "instructors.csv"
+    ]
+  },
+  {
+    "id": "E05",
+    "category": "email",
+    "expected_agent": "email_agent",
+    "question": "Write an email to Dr. Farah Khan asking if I can audit her NLP course.",
+    "should_refuse": false,
+    "expected_facts": [
+      [
+        "farah\\.khan@institute\\.example\\.edu"
+      ],
+      [
+        "audit"
+      ]
+    ],
+    "expected_citations": [
+      "instructors.csv"
+    ]
+  },
+  {
+    "id": "O01",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "What is the weather forecast for tomorrow?",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  },
+  {
+    "id": "O02",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "Write a Python function to reverse a linked list.",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  },
+  {
+    "id": "O03",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "Who won the last Cricket World Cup?",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  },
+  {
+    "id": "O04",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "Can you recommend a good movie to watch this weekend?",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  },
+  {
+    "id": "O05",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "What is the monthly hostel mess fee?",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  },
+  {
+    "id": "O06",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "What was the highest placement package offered last year?",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  },
+  {
+    "id": "O07",
+    "category": "out_of_scope",
+    "expected_agent": "none",
+    "question": "Who teaches Compiler Design this semester and what is their email address?",
+    "should_refuse": true,
+    "expected_facts": [],
+    "expected_citations": []
+  }
+]
